@@ -109,6 +109,8 @@
       margin-top: 28px;
     }
     .shot { margin: 0; }
+    .gallery.single { grid-template-columns: minmax(0, 720px); }
+    .gallery-label { margin-top: 28px; }
     .shot-btn {
       display: block;
       width: 100%;
@@ -527,6 +529,16 @@
           <p><code>where count &gt;= 5</code> removes quieter windows. What remains is five or more failed login attempts for the same account inside five minutes, which is the same threshold used by the alert.</p>
         </article>
       </div>
+
+      <span class="label gallery-label">Supporting evidence</span>
+      <div class="gallery single">
+        <figure class="shot">
+          <button type="button" class="shot-btn" data-full="assets/images/soc-evidence-event-4625-results.png" data-caption="Event ID 4625 search results for the account vboxuser" aria-label="Enlarge screenshot: Event ID 4625 search results">
+            <img src="assets/images/soc-evidence-event-4625-results.png" alt="Splunk statistics table listing seven Event ID 4625 events for the account vboxuser, source address 127.0.0.1" loading="lazy" decoding="async">
+          </button>
+          <figcaption><strong>Figure 1 · Event ID 4625 search results</strong>Splunk statistics table with 7 failed-logon events (Event ID 4625) for the account vboxuser on 2026-12-03, source address 127.0.0.1. Six of them fall between 19:56 and 19:58. The LogonType and FailureReason columns are empty in this view because this query did not extract those fields. This is a development-stage search, not the final threshold search.</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
@@ -542,13 +554,13 @@
           <button type="button" class="shot-btn" data-full="assets/images/soc-dashbord-overview%20(1).png" data-caption="SOC dashboard overview in Splunk Enterprise" aria-label="Enlarge screenshot: SOC dashboard overview">
             <img src="assets/images/soc-dashbord-overview%20(1).png" alt="Splunk SOC dashboard overview screenshot from the lab" loading="lazy" decoding="async">
           </button>
-          <figcaption><strong>Figure 1 · Dashboard overview</strong>The “SOC Security Monitoring” dashboard in Splunk Enterprise: failed logon attempts, successful logons, total and high-risk security events, and event volume over time. Screenshot from the lab.</figcaption>
+          <figcaption><strong>Figure 2 · Dashboard overview</strong>The “SOC Security Monitoring” dashboard in Splunk Enterprise: failed logon attempts, successful logons, total and high-risk security events, and event volume over time. Screenshot from the lab.</figcaption>
         </figure>
         <figure class="shot">
           <button type="button" class="shot-btn" data-full="assets/images/soc-dashbord-details.png" data-caption="SOC dashboard detail view in Splunk Enterprise" aria-label="Enlarge screenshot: SOC dashboard details">
             <img src="assets/images/soc-dashbord-details.png" alt="Splunk SOC dashboard detail panels screenshot from the lab" loading="lazy" decoding="async">
           </button>
-          <figcaption><strong>Figure 2 · Dashboard details</strong>Lower panels of the same dashboard: top targeted accounts, logon activity distribution, and a table of recent security events from host soc. Screenshot from the lab.</figcaption>
+          <figcaption><strong>Figure 3 · Dashboard details</strong>Lower panels of the same dashboard: top targeted accounts, logon activity distribution, and a table of recent security events from host soc. Screenshot from the lab.</figcaption>
         </figure>
       </div>
       <p class="shot-hint">Click a screenshot to enlarge it. Data shown comes from controlled lab testing, not a real external attack.</p>
@@ -613,6 +625,21 @@
           <span>Action</span>
           <strong>Add to Triggered Alerts</strong>
         </div>
+      </div>
+
+      <div class="gallery">
+        <figure class="shot">
+          <button type="button" class="shot-btn" data-full="assets/images/soc-evidence-alert-details.png" data-caption="Alert details: Multiple Failed Login Attempts (Real-time, Per-Result)" aria-label="Enlarge screenshot: alert details">
+            <img src="assets/images/soc-evidence-alert-details.png" alt="Splunk alert details page for Multiple Failed Login Attempts: enabled, real-time, per-result trigger, action Add to Triggered Alerts" loading="lazy" decoding="async">
+          </button>
+          <figcaption><strong>Figure 4 · Alert details</strong>Details page for “Multiple Failed Login Attempts”: enabled, alert type Real-time, trigger condition Per-Result, action Add to Triggered Alerts. At the time of this capture, no fired events were listed for the alert.</figcaption>
+        </figure>
+        <figure class="shot">
+          <button type="button" class="shot-btn" data-full="assets/images/soc-evidence-alert-saved.png" data-caption="Splunk confirmation after saving the alert" aria-label="Enlarge screenshot: alert saved confirmation">
+            <img src="assets/images/soc-evidence-alert-saved.png" alt="Splunk dialog: Alert has been saved, with a notice about the Enterprise Trial License" loading="lazy" decoding="async">
+          </button>
+          <figcaption><strong>Figure 5 · Alert saved</strong>Splunk’s confirmation after the alert was saved. The warning is Splunk’s notice that the search will not run after the Splunk Enterprise Trial License expires.</figcaption>
+        </figure>
       </div>
 
       <div class="callout">
