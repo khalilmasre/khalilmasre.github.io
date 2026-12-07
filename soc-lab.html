@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="A hands-on Security Operations Center lab for centralized log collection, security monitoring, and threat detection with Splunk.">
+  <meta name="description" content="A hands-on Security Operations Center lab for centralized log collection, security monitoring, and threat detection with Splunk. Includes a proposed, not-yet-deployed cloud SOC roadmap.">
   <title>SOC Monitoring &amp; Threat Detection Lab | Khalil Masre</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -111,6 +111,48 @@
     .shot { margin: 0; }
     .gallery.single { grid-template-columns: minmax(0, 720px); }
     .gallery-label { margin-top: 28px; }
+    .gallery.three { grid-template-columns: repeat(3, 1fr); }
+    .badge { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; border: 1px solid transparent; vertical-align: middle; white-space: nowrap; line-height: 1.5; }
+    .badge.impl { color: #1d4ed8; background: #eff6ff; border-color: #bfdbfe; }
+    .badge.prop { color: #92400e; background: #fffbeb; border: 1px dashed #e0a93b; }
+    .badge.future { color: #475467; background: #f2f4f7; border: 1px dotted #98a2b3; }
+    h2 .badge { margin-left: 12px; position: relative; top: -3px; }
+    .card h3 .badge { margin-left: 8px; }
+    .legend { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; font-size: 13px; color: #667085; }
+    .status-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 28px; }
+    .status-card { border: 1px solid #e8e8e8; border-radius: 10px; padding: 22px; background: #fff; }
+    .status-card.impl { border-top: 3px solid #2563eb; }
+    .status-card.prop { border: 1px dashed #e5c07b; border-top: 3px dashed #f59e0b; }
+    .status-card.future { border: 1px dotted #c4cad4; border-top: 3px dotted #98a2b3; }
+    .status-card h3 { margin: 10px 0 8px; font-size: 16px; }
+    .status-card ul { margin: 0 0 0 18px; color: #667085; font-size: 14px; }
+    .status-card li { margin-top: 4px; }
+    .arch-lane { margin-top: 36px; }
+    .arch-lane-title { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 26px; font-weight: 700; font-size: 15px; }
+    .arch-lane .arch-lane-title { margin-top: 0; }
+    .arch-lane-title + .arch { margin-top: 12px; }
+    .arch.proposed .arch-node { background: #fff; border: 1px dashed #d6a24a; }
+    .arch.proposed .arch-arrow { color: #b45309; }
+    .arch.proposed .arch-node .label { color: #92400e; }
+    .arch-bridge { margin-top: 14px; font-size: 14px; color: #667085; border-left: 3px dashed #f59e0b; padding: 2px 0 2px 14px; }
+    .card.proposed { border: 1px dashed #e5c07b; }
+    .card.future { border: 1px dotted #c4cad4; }
+    .sub { margin-top: 34px; font-size: 20px; }
+    .phase-list { display: grid; gap: 14px; margin-top: 22px; }
+    .phase { border: 1px dashed #e5c07b; border-radius: 10px; padding: 20px 22px; background: #fff; }
+    .phase.done { border: 1px solid #e8e8e8; border-left: 4px solid #2563eb; background: #f8fafc; }
+    .phase h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 8px; }
+    .phase p, .phase li { color: #667085; font-size: 15px; }
+    .phase ul { margin: 6px 0 0 18px; }
+    .phase .evidence { margin-top: 10px; font-size: 13px; color: #667085; }
+    .phase .evidence strong { color: #20242c; }
+    .placeholder { margin-top: 22px; border: 2px dashed #cbd5e1; border-radius: 10px; padding: 24px; text-align: center; color: #667085; background: #f8fafc; font-size: 14px; }
+    .placeholder strong { display: block; color: #20242c; margin-bottom: 4px; }
+    .sources { margin-top: 22px; font-size: 13px; color: #667085; }
+    .sources ul { margin: 6px 0 0 18px; }
+    .sources li { margin-top: 4px; }
+    .sources a { color: #2563eb; }
+    .code-note { margin-top: 10px; font-size: 13px; color: #667085; }
     .shot-btn {
       display: block;
       width: 100%;
@@ -307,11 +349,15 @@
       .arch { flex-direction: column; align-items: stretch; }
       .arch-arrow { transform: rotate(90deg); align-self: center; padding: 2px 0; }
     }
+    @media (max-width: 860px) {
+      .status-grid { grid-template-columns: 1fr; }
+      .gallery.three { grid-template-columns: repeat(2, 1fr); }
+    }
     @media (max-width: 650px) {
       nav { flex-direction: column; padding: 15px 0; align-items: flex-start; }
       nav a { margin: 0 10px 0 0; }
       .logo { margin: 0 0 8px; }
-      .grid, .facts, .gallery { grid-template-columns: 1fr; }
+      .grid, .facts, .gallery, .gallery.three { grid-template-columns: 1fr; }
       .hero { padding: 48px 0 36px; }
       section { padding: 48px 0; }
       h1 { max-width: none; }
@@ -348,7 +394,16 @@
       <a href="#detection">Detection</a>
       <a href="#dashboard">Dashboard</a>
       <a href="#alerting">Alerting</a>
+      <a href="#cloud">Cloud SOC Proposal</a>
+      <a href="#roadmap">Roadmap</a>
       <a href="#lessons">Lessons</a>
+      <a href="#future">Future</a>
+    </div>
+    <div class="legend">
+      <span>Status key:</span>
+      <span class="badge impl">Implemented &amp; tested</span>
+      <span class="badge prop">Proposed · not deployed</span>
+      <span class="badge future">Future development</span>
     </div>
   </div>
 
@@ -361,6 +416,44 @@
       <p class="muted">
         Splunk Enterprise runs on Windows Server 2022 and receives Windows events from a Windows 11 endpoint. Once those events are in Splunk, they can be searched, summarized on a dashboard, and used for a real-time alert. The work stayed inside the lab: collection, monitoring, a failed-logon detection, and a controlled test of that detection.
       </p>
+      <p class="muted">
+        Later sections also describe a proposed cloud extension. That part is a design proposal only. It has not been deployed or tested, and it is labelled as proposed wherever it appears.
+      </p>
+      <div class="status-grid">
+        <div class="status-card impl">
+          <span class="badge impl">Implemented &amp; tested</span>
+          <h3>Stage 1 · Hybrid lab</h3>
+          <ul>
+            <li>Windows 11 endpoint with the Splunk Universal Forwarder</li>
+            <li>Splunk Enterprise on Windows Server 2022</li>
+            <li>Security, System, and Application logs over TCP 9997</li>
+            <li>SPL detection for Event ID 4625</li>
+            <li>SOC dashboard and a real-time alert</li>
+            <li>Controlled test with one fired alert in Trigger History</li>
+          </ul>
+        </div>
+        <div class="status-card prop">
+          <span class="badge prop">Proposed · not deployed</span>
+          <h3>Stage 2 · Cloud extension</h3>
+          <ul>
+            <li>Entra ID and Azure Activity logs</li>
+            <li>Log Analytics workspace</li>
+            <li>Microsoft Sentinel as cloud SIEM</li>
+            <li>KQL detection rule for failed sign-ins</li>
+            <li>Incident investigation workflow</li>
+          </ul>
+        </div>
+        <div class="status-card future">
+          <span class="badge future">Future development</span>
+          <h3>Beyond Stage 2</h3>
+          <ul>
+            <li>More detections mapped to MITRE ATT&amp;CK</li>
+            <li>AWS CloudTrail and GuardDuty</li>
+            <li>Defender for Cloud posture review</li>
+            <li>Automated triage playbooks</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -400,6 +493,28 @@
           <p>Splunk receiving port used by the Universal Forwarder.</p>
         </article>
       </div>
+
+      <span class="label gallery-label">Supporting evidence</span>
+      <div class="gallery three">
+        <figure class="shot">
+          <button type="button" class="shot-btn" data-full="assets/images/soc-evidence-virtualbox-network.png" data-caption="VirtualBox Manager: lab VMs and the SOC-LAB-NET NAT network" aria-label="Enlarge screenshot: VirtualBox network">
+            <img src="assets/images/soc-evidence-virtualbox-network.png" alt="Oracle VirtualBox Manager showing the lab virtual machines and the NAT network SOC-LAB-NET with prefix 10.0.2.0/24" loading="lazy" decoding="async">
+          </button>
+          <figcaption><strong>Figure 1 · VirtualBox network and lab VMs</strong>Oracle VirtualBox Manager listing the lab virtual machines (including “soc” and “win ser”) and the NAT network SOC-LAB-NET, 10.0.2.0/24, with DHCP enabled.</figcaption>
+        </figure>
+        <figure class="shot">
+          <button type="button" class="shot-btn" data-full="assets/images/soc-evidence-server-manager.png" data-caption="Server Manager: Windows Server 2022 Standard Evaluation on VirtualBox" aria-label="Enlarge screenshot: Windows Server 2022 Server Manager">
+            <img src="assets/images/soc-evidence-server-manager.png" alt="Windows Server Manager Local Server view showing Windows Server 2022 Standard Evaluation running on VirtualBox" loading="lazy" decoding="async">
+          </button>
+          <figcaption><strong>Figure 2 · Windows Server 2022 on VirtualBox</strong>Server Manager, Local Server view: operating system Microsoft Windows Server 2022 Standard Evaluation, hardware innotek GmbH VirtualBox, 4 GB RAM, 50 GB disk.</figcaption>
+        </figure>
+        <figure class="shot">
+          <button type="button" class="shot-btn" data-full="assets/images/soc-evidence-splunk-home.png" data-caption="Splunk Enterprise home page on the Windows Server VM" aria-label="Enlarge screenshot: Splunk Enterprise home page">
+            <img src="assets/images/soc-evidence-splunk-home.png" alt="Splunk Enterprise home page for the Administrator user open in a browser at localhost:8000" loading="lazy" decoding="async">
+          </button>
+          <figcaption><strong>Figure 3 · Splunk Enterprise web interface</strong>Splunk Enterprise home page (“Hello, Administrator”) open in a browser inside the Windows Server VM at localhost:8000.</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
@@ -409,6 +524,7 @@
       <p class="muted">
         Windows events start on the endpoint, cross the lab network on TCP 9997, and land in Splunk Enterprise. Searches, the SOC dashboard, and the failed-login alert all read from that collected data.
       </p>
+      <div class="arch-lane-title">Implemented lab pipeline <span class="badge impl">Implemented &amp; tested</span></div>
       <div class="arch" role="img" aria-label="Windows 11 endpoint to Splunk Universal Forwarder, then TCP 9997, then Splunk Enterprise on Windows Server 2022, then the SOC dashboard and alerts.">
         <div class="arch-node">
           <span class="label">1 · Endpoint</span>
@@ -441,6 +557,48 @@
         </div>
       </div>
       <p class="arch-note">Windows 11 Endpoint → Splunk Universal Forwarder → TCP 9997 → Splunk Enterprise on Windows Server 2022 → SOC Dashboard &amp; Alerts.</p>
+      <div class="arch-lane">
+        <div class="arch-lane-title">Proposed cloud extension <span class="badge prop">Proposed · not deployed</span></div>
+        <div class="arch proposed" role="img" aria-label="Proposed, not deployed: cloud identity and activity logs, then cloud log ingestion, then cloud SIEM and security analytics, then detection rules, then alerts, then incident investigation.">
+          <div class="arch-node">
+            <span class="label">1 · Identity (proposed)</span>
+            <strong>Cloud Identity / Activity Logs</strong>
+            <span>Entra ID · Azure Activity</span>
+          </div>
+          <div class="arch-arrow" aria-hidden="true">→</div>
+          <div class="arch-node">
+            <span class="label">2 · Ingestion (proposed)</span>
+            <strong>Cloud Log Ingestion</strong>
+            <span>Log Analytics workspace</span>
+          </div>
+          <div class="arch-arrow" aria-hidden="true">→</div>
+          <div class="arch-node">
+            <span class="label">3 · Cloud SIEM (proposed)</span>
+            <strong>Cloud SIEM / Security Analytics</strong>
+            <span>Microsoft Sentinel</span>
+          </div>
+          <div class="arch-arrow" aria-hidden="true">→</div>
+          <div class="arch-node">
+            <span class="label">4 · Detection (proposed)</span>
+            <strong>Detection Rules</strong>
+            <span>KQL analytics rules</span>
+          </div>
+          <div class="arch-arrow" aria-hidden="true">→</div>
+          <div class="arch-node">
+            <span class="label">5 · Alerts (proposed)</span>
+            <strong>Alerts</strong>
+            <span>Sentinel alerts</span>
+          </div>
+          <div class="arch-arrow" aria-hidden="true">→</div>
+          <div class="arch-node">
+            <span class="label">6 · Response (proposed)</span>
+            <strong>Incident Investigation</strong>
+            <span>incidents and triage workflow</span>
+          </div>
+        </div>
+        <p class="arch-note">Proposed flow: Cloud Identity / Activity Logs → Cloud Log Ingestion → Cloud SIEM / Security Analytics → Detection Rules → Alerts → Incident Investigation. None of these components is deployed.</p>
+        <p class="arch-bridge">Proposed correlation: cloud incidents could later be compared with Splunk alerts for the same account. The mechanism has not been chosen or built.</p>
+      </div>
     </div>
   </section>
 
@@ -468,6 +626,34 @@
           <p>Forwarding was checked by confirming the endpoint was sending and that its events were searchable in Splunk. Later detection work used Security events from host <strong style="color:#20242c;">soc</strong> with sourcetype <strong style="color:#20242c;">XmlWinEventLog:Security</strong>, which depends on that ingest path working.</p>
         </li>
       </ol>
+
+      <span class="label gallery-label">Supporting evidence</span>
+      <div class="gallery">
+        <figure class="shot">
+          <button type="button" class="shot-btn" data-full="assets/images/soc-evidence-receiving-port-9997.png" data-caption="Splunk Receive data page: port 9997 enabled" aria-label="Enlarge screenshot: receiving port 9997">
+            <img src="assets/images/soc-evidence-receiving-port-9997.png" alt="Splunk Receive data page showing port 9997 enabled after saving" loading="lazy" decoding="async">
+          </button>
+          <figcaption><strong>Figure 4 · Receiving port enabled on the Splunk server</strong>Splunk “Receive data” page after saving: port 9997 is listed as enabled. Splunk Enterprise on the Windows Server listens on this port for the Universal Forwarder.</figcaption>
+        </figure>
+        <figure class="shot">
+          <button type="button" class="shot-btn" data-full="assets/images/soc-evidence-inputs-conf.png" data-caption="inputs.conf: Security, System, and Application inputs enabled" aria-label="Enlarge screenshot: inputs.conf">
+            <img src="assets/images/soc-evidence-inputs-conf.png" alt="PowerShell output of inputs.conf showing WinEventLog inputs for Security, System, and Application, all enabled and indexed to main" loading="lazy" decoding="async">
+          </button>
+          <figcaption><strong>Figure 5 · Windows Event Log inputs</strong>Contents of the Universal Forwarder’s inputs.conf, printed in PowerShell: WinEventLog inputs for Security (renderXml = true), System, and Application, each enabled (disabled = 0) and sent to the main index.</figcaption>
+        </figure>
+        <figure class="shot">
+          <button type="button" class="shot-btn" data-full="assets/images/soc-evidence-forwarder-active.png" data-caption="Universal Forwarder: 10.0.2.6:9997 listed as an active forward" aria-label="Enlarge screenshot: forwarder active">
+            <img src="assets/images/soc-evidence-forwarder-active.png" alt="PowerShell output showing splunkd starting and splunk list forward-server reporting 10.0.2.6:9997 as an active forward" loading="lazy" decoding="async">
+          </button>
+          <figcaption><strong>Figure 6 · Forwarder started and connected</strong>PowerShell output on the forwarder host: splunkd starts with all preliminary checks passed, then “splunk list forward-server” reports 10.0.2.6:9997 as an active forward with no inactive forwards.</figcaption>
+        </figure>
+        <figure class="shot">
+          <button type="button" class="shot-btn" data-full="assets/images/soc-evidence-event-viewer-4625.png" data-caption="Windows Event Viewer: Security log filtered to Event ID 4625" aria-label="Enlarge screenshot: Event Viewer 4625">
+            <img src="assets/images/soc-evidence-event-viewer-4625.png" alt="Windows Event Viewer Security log filtered to Event ID 4625 showing ten events and the text An account failed to log on" loading="lazy" decoding="async">
+          </button>
+          <figcaption><strong>Figure 7 · Event ID 4625 in Windows Event Viewer</strong>Security log filtered to Event ID 4625: 10 events. The selected event reads “An account failed to log on.” The 2026-12-03 timestamps between 7:56 PM and 7:58 PM match the events in the Splunk results shown in the Detection section.</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
@@ -531,12 +717,18 @@
       </div>
 
       <span class="label gallery-label">Supporting evidence</span>
-      <div class="gallery single">
+      <div class="gallery">
         <figure class="shot">
           <button type="button" class="shot-btn" data-full="assets/images/soc-evidence-event-4625-results.png" data-caption="Event ID 4625 search results for the account vboxuser" aria-label="Enlarge screenshot: Event ID 4625 search results">
             <img src="assets/images/soc-evidence-event-4625-results.png" alt="Splunk statistics table listing seven Event ID 4625 events for the account vboxuser, source address 127.0.0.1" loading="lazy" decoding="async">
           </button>
-          <figcaption><strong>Figure 1 · Event ID 4625 search results</strong>Splunk statistics table with 7 failed-logon events (Event ID 4625) for the account vboxuser on 2026-12-03, source address 127.0.0.1. Six of them fall between 19:56 and 19:58. The LogonType and FailureReason columns are empty in this view because this query did not extract those fields. This is a development-stage search, not the final threshold search.</figcaption>
+          <figcaption><strong>Figure 8 · Event ID 4625 search results</strong>Splunk statistics table with 7 failed-logon events (Event ID 4625) for the account vboxuser on 2026-12-03, source address 127.0.0.1. Six of them fall between 19:56 and 19:58. The LogonType and FailureReason columns are empty in this view because this query did not extract those fields. This is a development-stage search, not the final threshold search.</figcaption>
+        </figure>
+        <figure class="shot">
+          <button type="button" class="shot-btn" data-full="assets/images/soc-evidence-threshold-results.png" data-caption="Threshold search: two five-minute windows for vboxuser, 6 failures each" aria-label="Enlarge screenshot: threshold search results">
+            <img src="assets/images/soc-evidence-threshold-results.png" alt="Splunk search with where count greater than or equal to 5 returning two rows for vboxuser, each with a count of 6" loading="lazy" decoding="async">
+          </button>
+          <figcaption><strong>Figure 9 · Threshold search results</strong>The final detection search over all time returns two five-minute windows for vboxuser, 2026-12-03 19:55 and 2026-12-06 21:35, each with a count of 6. The search matched 17 Event ID 4625 events in total.</figcaption>
         </figure>
       </div>
     </div>
@@ -554,13 +746,13 @@
           <button type="button" class="shot-btn" data-full="assets/images/soc-dashbord-overview%20(1).png" data-caption="SOC dashboard overview in Splunk Enterprise" aria-label="Enlarge screenshot: SOC dashboard overview">
             <img src="assets/images/soc-dashbord-overview%20(1).png" alt="Splunk SOC dashboard overview screenshot from the lab" loading="lazy" decoding="async">
           </button>
-          <figcaption><strong>Figure 2 · Dashboard overview</strong>The “SOC Security Monitoring” dashboard in Splunk Enterprise: failed logon attempts, successful logons, total and high-risk security events, and event volume over time. Screenshot from the lab.</figcaption>
+          <figcaption><strong>Figure 10 · Dashboard overview</strong>The “SOC Security Monitoring” dashboard in Splunk Enterprise: failed logon attempts, successful logons, total and high-risk security events, and event volume over time. Screenshot from the lab.</figcaption>
         </figure>
         <figure class="shot">
           <button type="button" class="shot-btn" data-full="assets/images/soc-dashbord-details.png" data-caption="SOC dashboard detail view in Splunk Enterprise" aria-label="Enlarge screenshot: SOC dashboard details">
             <img src="assets/images/soc-dashbord-details.png" alt="Splunk SOC dashboard detail panels screenshot from the lab" loading="lazy" decoding="async">
           </button>
-          <figcaption><strong>Figure 3 · Dashboard details</strong>Lower panels of the same dashboard: top targeted accounts, logon activity distribution, and a table of recent security events from host soc. Screenshot from the lab.</figcaption>
+          <figcaption><strong>Figure 11 · Dashboard details</strong>Lower panels of the same dashboard: top targeted accounts, logon activity distribution, and a table of recent security events from host soc. Screenshot from the lab.</figcaption>
         </figure>
       </div>
       <p class="shot-hint">Click a screenshot to enlarge it. Data shown comes from controlled lab testing, not a real external attack.</p>
@@ -627,18 +819,31 @@
         </div>
       </div>
 
+      <span class="label gallery-label">Supporting evidence</span>
       <div class="gallery">
-        <figure class="shot">
-          <button type="button" class="shot-btn" data-full="assets/images/soc-evidence-alert-details.png" data-caption="Alert details: Multiple Failed Login Attempts (Real-time, Per-Result)" aria-label="Enlarge screenshot: alert details">
-            <img src="assets/images/soc-evidence-alert-details.png" alt="Splunk alert details page for Multiple Failed Login Attempts: enabled, real-time, per-result trigger, action Add to Triggered Alerts" loading="lazy" decoding="async">
-          </button>
-          <figcaption><strong>Figure 4 · Alert details</strong>Details page for “Multiple Failed Login Attempts”: enabled, alert type Real-time, trigger condition Per-Result, action Add to Triggered Alerts. At the time of this capture, no fired events were listed for the alert.</figcaption>
-        </figure>
         <figure class="shot">
           <button type="button" class="shot-btn" data-full="assets/images/soc-evidence-alert-saved.png" data-caption="Splunk confirmation after saving the alert" aria-label="Enlarge screenshot: alert saved confirmation">
             <img src="assets/images/soc-evidence-alert-saved.png" alt="Splunk dialog: Alert has been saved, with a notice about the Enterprise Trial License" loading="lazy" decoding="async">
           </button>
-          <figcaption><strong>Figure 5 · Alert saved</strong>Splunk’s confirmation after the alert was saved. The warning is Splunk’s notice that the search will not run after the Splunk Enterprise Trial License expires.</figcaption>
+          <figcaption><strong>Figure 12 · Alert saved</strong>Splunk’s confirmation after the alert was saved. The warning is Splunk’s notice that the search will not run after the Splunk Enterprise Trial License expires.</figcaption>
+        </figure>
+        <figure class="shot">
+          <button type="button" class="shot-btn" data-full="assets/images/soc-evidence-alert-details.png" data-caption="Alert details: Multiple Failed Login Attempts (Real-time, Per-Result)" aria-label="Enlarge screenshot: alert details">
+            <img src="assets/images/soc-evidence-alert-details.png" alt="Splunk alert details page for Multiple Failed Login Attempts: enabled, real-time, per-result trigger, action Add to Triggered Alerts" loading="lazy" decoding="async">
+          </button>
+          <figcaption><strong>Figure 13 · Alert details</strong>Details page for “Multiple Failed Login Attempts”: enabled, alert type Real-time, trigger condition Per-Result, action Add to Triggered Alerts. At the time of this capture, no fired events were listed for the alert.</figcaption>
+        </figure>
+        <figure class="shot">
+          <button type="button" class="shot-btn" data-full="assets/images/soc-evidence-alert-edit-settings.png" data-caption="Edit Alert dialog: Real-time, Per-Result, Add to Triggered Alerts" aria-label="Enlarge screenshot: alert settings">
+            <img src="assets/images/soc-evidence-alert-edit-settings.png" alt="Splunk Edit Alert dialog showing Real-time alert type, 5 minute expiry, Per-Result trigger, throttle off, and the Add to Triggered Alerts action with Medium severity" loading="lazy" decoding="async">
+          </button>
+          <figcaption><strong>Figure 14 · Alert settings</strong>Edit Alert dialog: alert type Real-time, expiry 5 minutes, trigger when Per-Result with throttling off, and the action Add to Triggered Alerts with severity Medium.</figcaption>
+        </figure>
+        <figure class="shot">
+          <button type="button" class="shot-btn" data-full="assets/images/soc-evidence-alert-trigger-history.png" data-caption="Trigger History: one fired entry on 2026-12-06 at 21:39:31" aria-label="Enlarge screenshot: Trigger History">
+            <img src="assets/images/soc-evidence-alert-trigger-history.png" alt="Splunk alert page with a Trigger History table listing one entry, 2026-12-06 21:39:31 Arab Standard Time" loading="lazy" decoding="async">
+          </button>
+          <figcaption><strong>Figure 15 · Trigger History</strong>Trigger History for “Multiple Failed Login Attempts”: one fired entry, TriggerTime 2026-12-06 21:39:31 Arab Standard Time, with a View Results link. The same page reports the alert as enabled, Real-time, Per-Result, with the action Add to Triggered Alerts.</figcaption>
         </figure>
       </div>
 
@@ -650,6 +855,158 @@
           <li>Each window contained 6 failed login attempts for account <strong>vboxuser</strong>.</li>
           <li>The alert Trigger History showed one fired event.</li>
         </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="cloud">
+    <div class="container">
+      <h2>Cloud SOC Architecture Proposal <span class="badge prop">Proposed · not deployed</span></h2>
+      <p class="muted">
+        This section is a design proposal for growing the lab into a hybrid SOC. Nothing in it has been deployed or tested. Everything above this section is the implemented and tested Stage 1 lab.
+      </p>
+      <p class="muted">
+        The proposal keeps the existing Splunk lab as it is and adds one cloud path that mirrors it: identity and activity logs, one ingestion layer, one cloud SIEM, detection rules, alerts, and an investigation workflow.
+      </p>
+
+      <h3 class="sub">Recommended architecture: Azure-native</h3>
+      <div class="grid">
+        <article class="card proposed">
+          <span class="label">Cloud identity</span>
+          <h3>Microsoft Entra ID <span class="badge prop">Proposed</span></h3>
+          <p>The cloud counterpart of Windows logons: sign-in and audit logs show who authenticated and what changed. A failed-sign-in detection would be the cloud equivalent of the Event ID 4625 detection. Entra keeps these logs for 7 days on a Free license and 30 days on P1 or P2. Sentinel lists raw Entra ID log types among its paid data, so licensing and cost must be checked before this step.</p>
+        </article>
+        <article class="card proposed">
+          <span class="label">Cloud activity</span>
+          <h3>Azure Activity logs <span class="badge prop">Proposed</span></h3>
+          <p>Records operations on Azure resources: who created, changed, or deleted what. Microsoft lists Azure Activity among the data sources that are free to ingest into Sentinel, which makes it the lowest-cost first data source.</p>
+        </article>
+        <article class="card proposed">
+          <span class="label">Ingestion</span>
+          <h3>Azure Monitor Log Analytics workspace <span class="badge prop">Proposed</span></h3>
+          <p>The workspace where cloud logs land and are queried with KQL. Microsoft Sentinel is enabled on top of it.</p>
+        </article>
+        <article class="card proposed">
+          <span class="label">Cloud SIEM</span>
+          <h3>Microsoft Sentinel <span class="badge prop">Proposed</span></h3>
+          <p>Analytics rules, alerts, incidents, and investigation. The free trial covers the first 10 GB per day for 31 days on the Analytics logs plan, with a limit of 20 workspaces per tenant. After 31 March 2027 Sentinel is supported only in the Microsoft Defender portal, so the lab would be built in that experience.</p>
+        </article>
+        <article class="card proposed">
+          <span class="label">Optional enrichment</span>
+          <h3>Microsoft Defender for Cloud <span class="badge prop">Proposed</span></h3>
+          <p>Posture and threat-protection alerts. Microsoft lists its security alerts among Sentinel’s free data sources. Kept optional so the first version stays small.</p>
+        </article>
+        <article class="card proposed">
+          <span class="label">Existing SIEM</span>
+          <h3>Splunk Enterprise (already implemented) <span class="badge prop">Correlation proposed</span></h3>
+          <p>Stays as the on-premises SIEM. The proposal is to compare cloud incidents with Splunk alerts for the same account. How the two would be connected has not been decided.</p>
+        </article>
+      </div>
+
+      <div class="callout">
+        <h3>Why this architecture fits the project</h3>
+        <ul>
+          <li>It has the same shape as the implemented lab: source logs, collection, SIEM, detection, alert, investigation.</li>
+          <li>Identity is the cloud analogue of the Windows failed-logon detection that is already validated.</li>
+          <li>Azure Activity logs are free to ingest and Sentinel has a time-boxed free trial, so a first version could be built at low cost.</li>
+          <li>Skills carry over: SPL searches map to KQL queries, and the alert tuning and validation steps stay the same.</li>
+          <li>One cloud instead of three keeps a small project coherent.</li>
+        </ul>
+      </div>
+
+      <h3 class="sub">Evaluated, not selected</h3>
+      <div class="grid">
+        <article class="card">
+          <h3>AWS CloudTrail, GuardDuty, and Security Hub <span class="badge future">Not selected</span></h3>
+          <p>A strong alternative. AWS keeps a 90-day CloudTrail event history at no extra cost and delivers one copy of management events to S3 for free. GuardDuty offers a 30-day free trial for each new account in each Region. Security Hub was not evaluated in detail. Not selected now because it would split a small project across two clouds. Listed as a future multi-cloud step.</p>
+        </article>
+        <article class="card">
+          <h3>Splunk Cloud Platform <span class="badge future">Not selected</span></h3>
+          <p>The free trial runs for 14 days with up to 5 GB per day of ingestion and no credit card. It would reuse SPL skills, but it would duplicate the existing Splunk SIEM and the trial is short.</p>
+        </article>
+      </div>
+
+      <div class="callout">
+        <h3>Cost and safety notes for a future build</h3>
+        <ul>
+          <li>Use a dedicated lab subscription or tenant, never a production one.</li>
+          <li>Set a budget alert before enabling any data source.</li>
+          <li>Generate failed sign-ins only against test accounts created for the lab.</li>
+          <li>Delete the resources when the trial ends.</li>
+        </ul>
+      </div>
+
+      <div class="sources">
+        Vendor figures above were checked on 2026-12-07 and can change. Sources:
+        <ul>
+          <li><a href="https://learn.microsoft.com/azure/sentinel/billing" target="_blank" rel="noopener noreferrer">Microsoft Sentinel billing and free trial</a></li>
+          <li><a href="https://learn.microsoft.com/entra/identity/monitoring-health/reference-reports-data-retention" target="_blank" rel="noopener noreferrer">Microsoft Entra data retention</a></li>
+          <li><a href="https://aws.amazon.com/guardduty/pricing" target="_blank" rel="noopener noreferrer">Amazon GuardDuty pricing</a></li>
+          <li><a href="https://aws.amazon.com/cloudtrail/pricing/" target="_blank" rel="noopener noreferrer">AWS CloudTrail pricing</a></li>
+          <li><a href="https://www.splunk.com/en_us/download/splunk-cloud.html" target="_blank" rel="noopener noreferrer">Splunk Cloud Platform free trial</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="roadmap">
+    <div class="container">
+      <h2>Cloud Integration Roadmap</h2>
+      <p class="muted">
+        The roadmap has two stages. Stage 1 is finished and documented above. Stage 2 is a proposal, and each of its phases stays marked as proposed until real evidence exists for it.
+      </p>
+      <div class="phase-list">
+        <div class="phase done">
+          <h3>Stage 1 · Hybrid lab <span class="badge impl">Implemented &amp; tested</span></h3>
+          <ul>
+            <li>Windows 11 endpoint telemetry forwarded by the Splunk Universal Forwarder.</li>
+            <li>Centralized collection in Splunk Enterprise on Windows Server 2022 over TCP 9997.</li>
+            <li>SPL detection for Event ID 4625: five or more failures for one account in five minutes.</li>
+            <li>SOC dashboard, and a real-time alert validated by a controlled test with one fired alert.</li>
+          </ul>
+        </div>
+        <div class="phase">
+          <h3>Phase 2.1 · Foundations <span class="badge prop">Proposed</span></h3>
+          <p>Create a dedicated Azure lab subscription with a budget alert, a resource group, and a Log Analytics workspace.</p>
+          <p class="evidence"><strong>Evidence to collect:</strong> workspace overview and budget alert configuration.</p>
+        </div>
+        <div class="phase">
+          <h3>Phase 2.2 · Cloud activity ingestion <span class="badge prop">Proposed</span></h3>
+          <p>Enable Microsoft Sentinel on the workspace and connect Azure Activity logs, the free-to-ingest source.</p>
+          <p class="evidence"><strong>Evidence to collect:</strong> data connector status and AzureActivity query results.</p>
+        </div>
+        <div class="phase">
+          <h3>Phase 2.3 · Identity telemetry <span class="badge prop">Proposed</span></h3>
+          <p>Create test accounts and route Entra ID sign-in and audit logs to the workspace, after confirming licensing and cost.</p>
+          <p class="evidence"><strong>Evidence to collect:</strong> sign-in log query results for the test accounts, and a short licensing note.</p>
+        </div>
+        <div class="phase">
+          <h3>Phase 2.4 · Detection engineering <span class="badge prop">Proposed</span></h3>
+          <p>Build a Sentinel analytics rule that mirrors the Splunk detection: five or more failed sign-ins for one account within five minutes. Validate it with controlled failed sign-ins on a lab test account only.</p>
+          <p class="evidence"><strong>Evidence to collect:</strong> rule configuration and the incident it creates.</p>
+        </div>
+        <div class="phase">
+          <h3>Phase 2.5 · Correlation and investigation workflow <span class="badge prop">Proposed</span></h3>
+          <p>Document a triage workflow (alert, incident, entities, timeline, conclusion) and compare cloud incidents with Splunk alerts for the same account.</p>
+          <p class="evidence"><strong>Evidence to collect:</strong> the incident investigation view and a short written runbook.</p>
+        </div>
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-bar">
+          <span>KQL · design sketch for phase 2.4</span>
+          <span class="badge prop">Untested sketch</span>
+        </div>
+        <pre><code>SigninLogs
+| where ResultType == "50126"   // invalid username or password
+| summarize FailedCount = count() by UserPrincipalName, bin(TimeGenerated, 5m)
+| where FailedCount &gt;= 5</code></pre>
+      </div>
+      <p class="code-note">This query has never been run in any environment. Table and column names must be confirmed when Stage 2 is built.</p>
+
+      <div class="placeholder">
+        <strong>Screenshot placeholder · Stage 2 evidence</strong>
+        No cloud deployment exists yet. Screenshots of the Sentinel workspace, the analytics rule, and a test incident will be added here only after they have been built and tested.
       </div>
     </div>
   </section>
@@ -697,12 +1054,50 @@
     </div>
   </section>
 
+  <section id="future">
+    <div class="container">
+      <h2>Future Improvements <span class="badge future">Future development</span></h2>
+      <p class="muted">
+        Ideas beyond the proposed Stage 2. None of these has been started.
+      </p>
+      <div class="grid">
+        <article class="card future">
+          <h3>Wider detection coverage</h3>
+          <p>More Windows detections, such as a successful logon after repeated failures, special privileges assigned, and new account creation. Each rule would be mapped to MITRE ATT&amp;CK, for example T1110 Brute Force for the failed-logon rule.</p>
+        </article>
+        <article class="card future">
+          <h3>Multi-cloud telemetry</h3>
+          <p>AWS CloudTrail with GuardDuty findings as a second cloud source, once the first cloud path works.</p>
+        </article>
+        <article class="card future">
+          <h3>Cloud posture review</h3>
+          <p>Microsoft Defender for Cloud recommendations and alerts reviewed alongside Sentinel incidents.</p>
+        </article>
+        <article class="card future">
+          <h3>Automated triage</h3>
+          <p>SOAR-style playbooks for enrichment, ticketing, and notification, so repeated steps in the investigation workflow run automatically.</p>
+        </article>
+        <article class="card future">
+          <h3>Threat intelligence enrichment</h3>
+          <p>Enrich source addresses and accounts in alerts with reputation data before triage.</p>
+        </article>
+        <article class="card future">
+          <h3>Lab maintenance</h3>
+          <p>The Splunk Enterprise Trial License expires, as the alert-saved screenshot shows. Review licensing before relying on the real-time alert long term, and keep detection and dashboard definitions in version control.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section id="conclusion">
     <div class="container">
       <h2>Conclusion</h2>
       <div class="closing">
         <p>
           This lab is a complete Windows monitoring path at home-lab scale. A Windows 11 endpoint forwards its event logs through the Splunk Universal Forwarder. Splunk Enterprise on Windows Server 2022 receives them on TCP 9997. Those events can then be searched, placed on a SOC dashboard, and tied to a real-time alert. Controlled failed logons for the vboxuser account showed what the five-in-five-minutes threshold returns, and Trigger History showed the alert fire. That is the value of building the lab: the collection, the detection, and the test sit in one place, and each piece can be checked against the others.
+        </p>
+        <p style="margin-top: 14px;">
+          The cloud SOC extension described above is a roadmap only. It has not been deployed, and it will be shown as implemented only once it has real evidence.
         </p>
         <a class="back" href="index.html#projects">← Back to Projects</a>
       </div>
