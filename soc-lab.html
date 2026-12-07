@@ -93,7 +93,65 @@
       margin-bottom: 6px;
     }
     .specs { margin-top: 8px; }
-    .specs strong { display: block; font-size: 16px; color: #20242c; line-height: 1.45; }
+    .specs .card > strong { display: block; font-size: 16px; color: #20242c; line-height: 1.45; }
+    .card code, .stages code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 13px;
+      background: #f3f6fb;
+      border-radius: 4px;
+      padding: 1px 5px;
+      overflow-wrap: anywhere;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 28px;
+    }
+    .shot { margin: 0; }
+    .shot-btn {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 1px solid #e8e8e8;
+      border-radius: 10px;
+      background: #f8fafc;
+      overflow: hidden;
+      cursor: zoom-in;
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+    .shot-btn:hover, .shot-btn:focus-visible {
+      border-color: #bfdbfe;
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.08);
+    }
+    .shot-btn img { display: block; width: 100%; height: auto; }
+    .shot figcaption { margin-top: 10px; color: #667085; font-size: 14px; line-height: 1.55; }
+    .shot figcaption strong { display: block; color: #20242c; font-size: 14px; margin-bottom: 2px; }
+    .shot-hint { margin-top: 14px; color: #667085; font-size: 13px; }
+    .lightbox {
+      position: fixed; inset: 0; z-index: 100;
+      display: none;
+      align-items: center; justify-content: center;
+      flex-direction: column;
+      padding: 56px 16px 20px;
+      background: rgba(15, 23, 42, .88);
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 100%; max-height: calc(100vh - 140px);
+      width: auto; height: auto;
+      border-radius: 8px; background: #fff;
+      box-shadow: 0 20px 60px rgba(0,0,0,.4);
+    }
+    .lightbox p { margin-top: 14px; color: #e2e8f0; font-size: 14px; text-align: center; max-width: 760px; }
+    .lightbox-close {
+      position: absolute; top: 12px; right: 14px;
+      border: 1px solid #475569; background: rgba(15,23,42,.6);
+      color: #fff; border-radius: 8px;
+      padding: 8px 14px; font-size: 14px; font-weight: 700; cursor: pointer;
+    }
+    .lightbox-close:hover { border-color: #93c5fd; }
+    body.lb-open { overflow: hidden; }
     .arch {
       display: flex;
       align-items: stretch;
@@ -251,7 +309,7 @@
       nav { flex-direction: column; padding: 15px 0; align-items: flex-start; }
       nav a { margin: 0 10px 0 0; }
       .logo { margin: 0 0 8px; }
-      .grid, .facts { grid-template-columns: 1fr; }
+      .grid, .facts, .gallery { grid-template-columns: 1fr; }
       .hero { padding: 48px 0 36px; }
       section { padding: 48px 0; }
       h1 { max-width: none; }
@@ -478,6 +536,23 @@
       <p class="muted">
         The dashboard is the monitoring view for this lab. It sits on the Windows security events forwarded from the endpoint and breaks that activity into the panels below.
       </p>
+
+      <div class="gallery">
+        <figure class="shot">
+          <button type="button" class="shot-btn" data-full="assets/images/soc-dashboard-overview%20(1).png" data-caption="SOC dashboard overview in Splunk Enterprise" aria-label="Enlarge screenshot: SOC dashboard overview">
+            <img src="assets/images/soc-dashboard-overview%20(1).png" alt="Splunk SOC dashboard overview screenshot from the lab" loading="lazy" decoding="async">
+          </button>
+          <figcaption><strong>Figure 1 · Dashboard overview</strong>Splunk SOC dashboard built on the Windows security events forwarded from the endpoint. Screenshot from the lab.</figcaption>
+        </figure>
+        <figure class="shot">
+          <button type="button" class="shot-btn" data-full="assets/images/soc-dashboard-details.png" data-caption="SOC dashboard detail view in Splunk Enterprise" aria-label="Enlarge screenshot: SOC dashboard details">
+            <img src="assets/images/soc-dashboard-details.png" alt="Splunk SOC dashboard detail panels screenshot from the lab" loading="lazy" decoding="async">
+          </button>
+          <figcaption><strong>Figure 2 · Dashboard details</strong>Detail panels of the same dashboard. Screenshot from the lab.</figcaption>
+        </figure>
+      </div>
+      <p class="shot-hint">Click a screenshot to enlarge it. Data shown comes from controlled lab testing, not a real external attack.</p>
+
       <div class="grid panels">
         <article class="card">
           <h3 class="panel-name">Failed Logon Attempts</h3>
@@ -613,6 +688,48 @@
     © 2026 Khalil Masre. All rights reserved.
   </div>
 </footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer" hidden>
+  <button type="button" class="lightbox-close" id="lb-close">Close ✕</button>
+  <img id="lb-img" src="" alt="">
+  <p id="lb-cap"></p>
+</div>
+<script>
+  (function () {
+    var box = document.getElementById("lightbox");
+    var img = document.getElementById("lb-img");
+    var cap = document.getElementById("lb-cap");
+    var closeBtn = document.getElementById("lb-close");
+    var last = null;
+    if (!box || !img) return;
+    function open(btn) {
+      var thumb = btn.querySelector("img");
+      last = btn;
+      img.src = btn.getAttribute("data-full");
+      img.alt = thumb ? thumb.alt : "";
+      cap.textContent = btn.getAttribute("data-caption") || "";
+      box.hidden = false;
+      box.classList.add("open");
+      document.body.classList.add("lb-open");
+      closeBtn.focus();
+    }
+    function close() {
+      box.classList.remove("open");
+      box.hidden = true;
+      document.body.classList.remove("lb-open");
+      img.src = "";
+      if (last) last.focus();
+    }
+    Array.prototype.forEach.call(document.querySelectorAll(".shot-btn"), function (b) {
+      b.addEventListener("click", function () { open(b); });
+    });
+    closeBtn.addEventListener("click", close);
+    box.addEventListener("click", function (e) { if (e.target === box) close(); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && box.classList.contains("open")) close();
+    });
+  })();
+</script>
 <script>
   (function () {
     var button = document.getElementById("copy-spl");
@@ -631,7 +748,16 @@
           done("Copy failed");
         });
       } else {
-        done("Copy failed");
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (err) {}
+        document.body.removeChild(ta);
+        done(ok ? "Copied" : "Copy failed");
       }
     });
   })();
